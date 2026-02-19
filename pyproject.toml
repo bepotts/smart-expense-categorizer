@@ -1,0 +1,46 @@
+[project]
+name = "smart-expense-categorizer"
+version = "0.1.0"
+description = "Category your expenses with ML"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "isort>=7.0.0",
+    "mypy",
+    "poethepoet",
+    "pydantic",
+    "pytest",
+    "ruff",
+]
+
+[project.scripts]
+smart-expense-categorizer = "smart_expense_categorizer.main:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/smart_expense_categorizer"]
+
+[tool.poe.tasks]
+lint = "ruff check src tests"
+format = "ruff format src tests"
+isort = "isort src tests"
+test = "pytest"
+typecheck = "mypy src"
+
+[tool.ruff]
+target-version = "py310"
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W"]
+
+[tool.isort]
+profile = "black"
+line_length = 88
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
