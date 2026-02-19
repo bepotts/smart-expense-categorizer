@@ -24,6 +24,7 @@ build-backend = "hatchling.build"
 packages = ["src/smart_expense_categorizer"]
 
 [tool.poe.tasks]
+run = "python -m smart_expense_categorizer"
 lint = "ruff check src tests"
 format = "ruff format src tests"
 isort = "isort src tests"
